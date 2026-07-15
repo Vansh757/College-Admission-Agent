@@ -1,0 +1,119 @@
+Excellence University — Academic Regulations & Policies 2024-25
+===============================================================
+
+ACADEMIC CALENDAR
+-----------------
+Odd Semester (Sem 1, 3, 5, 7): July to November
+Even Semester (Sem 2, 4, 6, 8): January to May
+Summer Term (Optional): June
+
+GRADING SYSTEM
+--------------
+Excellence University follows a 10-point CGPA grading system.
+
+Grade  | Grade Points | Marks Range
+-------|--------------|------------
+O      | 10           | 90-100%
+A+     | 9            | 80-89%
+A      | 8            | 70-79%
+B+     | 7            | 60-69%
+B      | 6            | 50-59%
+C      | 5            | 45-49%
+P      | 4            | 40-44%
+F      | 0            | Below 40%
+Ab     | 0            | Absent
+
+Minimum passing grade: P (Grade Point 4, marks >= 40%)
+Minimum CGPA for degree award: 5.0
+
+ATTENDANCE REQUIREMENTS
+-----------------------
+Minimum 75% attendance is mandatory in each subject/course per semester.
+Students with less than 75% attendance are NOT eligible to appear in end-semester exams.
+Medical leave: Up to 10% attendance relaxation with valid medical certificate.
+Students below 60% attendance may be detained from exams with no exceptions.
+
+EXAMINATION PATTERN
+-------------------
+Internal Assessment (IA): 40 marks
+  - Mid-Semester Test 1: 15 marks
+  - Mid-Semester Test 2: 15 marks
+  - Assignments/Quizzes: 10 marks
+
+End-Semester Examination (ESE): 60 marks
+Total: 100 marks per subject
+
+Practical/Lab subjects: IA 50 + ESE 50 = 100 marks
+
+BACKLOG/SUPPLEMENTARY EXAMINATIONS
+------------------------------------
+Students who fail in one or more subjects may appear in supplementary exams.
+Supplementary exams are held once per year (typically June/July).
+Maximum attempts allowed per subject: 5 (inclusive of first attempt)
+Students failing in more than 4 subjects in a semester are detained (year back).
+
+LATERAL ENTRY
+--------------
+Diploma holders in Engineering can apply for lateral entry to B.Tech 2nd Year.
+Seats: 10% of intake as per AICTE norms.
+Eligibility: Diploma in relevant branch with minimum 60% marks.
+Entrance: Through state lateral entry test or UET-LE.
+
+TRANSFER POLICY
+---------------
+Intra-university transfer (branch change) is allowed at the end of 1st year.
+Eligibility for branch change: CGPA >= 8.0 in 1st year, no backlog papers.
+Inter-university transfer requires approval from the Academic Council.
+
+ANTI-RAGGING POLICY
+--------------------
+Excellence University strictly prohibits ragging in all forms.
+Anti-ragging helpline: 1800-180-5522 (toll-free, 24x7)
+Complaints can be submitted at: antiragging@excellence.edu
+Action: Immediate suspension + police complaint for serious offenses.
+
+GRIEVANCE REDRESSAL
+-------------------
+Student grievances can be filed at: grievance@excellence.edu
+Grievance cell meets every 2nd and 4th Saturday.
+Response time: 7 working days.
+Ombudsman contact: ombudsman@excellence.edu
+
+LIBRARY RULES
+-------------
+Book borrowing limit: 3 books for UG, 5 books for PG students
+Borrowing period: 14 days (renewable once for 7 more days)
+Late return fine: Rs. 2 per book per day after due date
+Reference section and digital library: Open 8 AM to 10 PM (Mon-Sat)
+
+HOSTEL REGULATIONS
+------------------
+Check-in: 8:00 PM (boys), 7:30 PM (girls) on regular days
+Gate pass required for overnight stay outside hostel
+Guests: Day visits only (10 AM - 5 PM), prior permission required
+Prohibited: Alcohol, smoking, non-prescribed drugs (strict action)
+Electrical appliances: Only permitted appliances allowed (list at hostel office)
+
+SCHOLARSHIPS — ACADEMIC PERFORMANCE REVIEW
+-------------------------------------------
+CGPA is checked every semester for scholarship renewal.
+Students on academic scholarship who fall below minimum CGPA lose scholarship
+for that academic year and may reapply next year if CGPA improves.
+
+STUDENT CLUBS AND ACTIVITIES
+------------------------------
+Excellence University has 40+ student clubs covering:
+- Technical clubs (Robotics, Coding, AI/ML, IoT)
+- Cultural clubs (Music, Dance, Drama, Photography)
+- Sports clubs (Cricket, Football, Basketball, Chess)
+- Social service clubs (NSS, NCC, Eco Club)
+Participation in clubs and events is encouraged and noted in student portfolio.
+
+PLACEMENT CELL
+--------------
+The Placement Cell actively connects students with recruiters.
+Average placement rate (B.Tech): 88%
+Average package (2023): Rs. 8.4 LPA
+Highest package (2023): Rs. 42 LPA
+Key recruiters: TCS, Infosys, Wipro, Amazon, Microsoft, Deloitte, IBM, KPMG
+Contact: placement@excellence.edu | Room 301, Admin Block

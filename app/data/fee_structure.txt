@@ -1,0 +1,129 @@
+Excellence University — Fee Structure 2024-25
+=============================================
+
+This document provides a comprehensive breakdown of all fees applicable
+to students admitted in the academic year 2024-25.
+
+═══════════════════════════════════════════════════════════════
+ B.TECH PROGRAMS — FEE STRUCTURE (Per Annum)
+═══════════════════════════════════════════════════════════════
+
+B.Tech Computer Science Engineering (CSE)
+------------------------------------------
+Tuition Fee              : ₹95,000
+Development Fee          : ₹12,000
+Laboratory Fee           : ₹8,000
+Library Fee              : ₹3,000
+Exam Fee (per semester)  : ₹2,500
+Student Activity Fee     : ₹1,500
+Total Annual Fee         : ₹1,20,000
+(Semester 1 + 2 combined)
+
+B.Tech ECE / EEE
+------------------------------------------
+Tuition Fee              : ₹90,000
+Development Fee          : ₹12,000
+Laboratory Fee           : ₹10,000
+Library Fee              : ₹3,000
+Exam Fee (per semester)  : ₹2,500
+Total Annual Fee         : ₹1,20,000
+
+B.Tech Civil / Mechanical Engineering
+------------------------------------------
+Tuition Fee              : ₹85,000
+Development Fee          : ₹10,000
+Laboratory Fee           : ₹8,000
+Library Fee              : ₹3,000
+Exam Fee (per semester)  : ₹2,000
+Total Annual Fee         : ₹1,10,000
+
+═══════════════════════════════════════════════════════════════
+ B.SC / BBA / B.COM / LLB — FEE STRUCTURE (Per Annum)
+═══════════════════════════════════════════════════════════════
+
+B.Sc. Data Science & AI
+------------------------------------------
+Tuition Fee              : ₹70,000
+Development Fee          : ₹10,000
+Laboratory Fee           : ₹8,000
+Library Fee              : ₹3,000
+Exam Fee (per semester)  : ₹2,000
+Total Annual Fee         : ₹95,000
+
+BBA
+------------------------------------------
+Tuition Fee              : ₹62,000
+Development Fee          : ₹10,000
+Industry Interface Fee   : ₹6,000
+Library Fee              : ₹3,000
+Exam Fee (per semester)  : ₹2,000
+Total Annual Fee         : ₹85,000
+
+B.Com (Honours)
+------------------------------------------
+Tuition Fee              : ₹55,000
+Development Fee          : ₹8,000
+Library Fee              : ₹3,000
+Exam Fee (per semester)  : ₹2,000
+Total Annual Fee         : ₹75,000
+
+LLB (5-Year Integrated)
+------------------------------------------
+Tuition Fee              : ₹65,000
+Development Fee          : ₹10,000
+Moot Court Fee           : ₹8,000
+Library Fee              : ₹3,000
+Exam Fee (per semester)  : ₹2,000
+Total Annual Fee         : ₹90,000
+
+═══════════════════════════════════════════════════════════════
+ POSTGRADUATE PROGRAMS — FEE STRUCTURE
+═══════════════════════════════════════════════════════════════
+
+MBA
+------------------------------------------
+Tuition Fee              : ₹1,40,000
+Development Fee          : ₹15,000
+Case Study Material      : ₹10,000
+Industry Visit Fee       : ₹8,000
+Exam Fee (per semester)  : ₹3,500
+Total Annual Fee         : ₹1,80,000
+
+M.Tech Computer Science
+------------------------------------------
+Tuition Fee              : ₹1,10,000
+Development Fee          : ₹12,000
+Research Lab Fee         : ₹12,000
+Library Fee              : ₹3,000
+Exam Fee (per semester)  : ₹2,500
+Total Annual Fee         : ₹1,40,000
+
+═══════════════════════════════════════════════════════════════
+ HOSTEL FEE (Optional — Per Annum)
+═══════════════════════════════════════════════════════════════
+Triple Occupancy Room    : ₹60,000 (including mess)
+Double Occupancy Room    : ₹75,000 (including mess)
+Single Occupancy Room    : ₹1,00,000 (including mess)
+Mess Charge (per annum)  : ₹36,000 (included above)
+Electricity Charge       : ₹3,000 per annum (extra)
+Security Deposit         : ₹5,000 (refundable)
+
+═══════════════════════════════════════════════════════════════
+ OTHER CHARGES
+═══════════════════════════════════════════════════════════════
+Application Fee          : ₹800 (non-refundable)
+Enrollment Fee           : ₹2,000 (one-time, non-refundable)
+Caution Deposit          : ₹5,000 (fully refundable at graduation)
+Alumni Association Fee   : ₹1,000 (one-time, lifetime membership)
+
+PAYMENT MODES
+------------------------------------------
+• Online: Net Banking, UPI, Credit Card, Debit Card via the Admission Portal
+• Offline: Demand Draft in favor of "Excellence University" payable at Tech City
+• EMI options available for tuition fee through partner banks
+
+REFUND POLICY
+------------------------------------------
+Before last date for withdrawal (20 Aug 2024): Full tuition fee refunded
+After withdrawal deadline                    : No refund
+Caution Deposit                              : Refunded within 60 days of graduation

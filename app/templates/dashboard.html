@@ -1,0 +1,363 @@
+{% extends "base.html" %}
+{% block title %}Dashboard — {{ institution.name }}{% endblock %}
+
+{% block content %}
+<div class="container-fluid px-3 px-lg-4 py-4">
+
+  <!-- ── Page Header ──────────────────────────────────────── -->
+  <div class="d-flex flex-wrap align-items-center justify-content-between mb-4 gap-2">
+    <div>
+      <h4 class="fw-800 mb-1"><i class="bi bi-speedometer2 me-2 text-primary"></i>Student Admission Dashboard</h4>
+      <p class="text-muted mb-0 small">Welcome to {{ institution.name }} — Admission Portal 2024-25</p>
+    </div>
+    <div class="d-flex gap-2 flex-wrap">
+      <button class="btn btn-sm btn-outline-secondary" id="refreshDashboard">
+        <i class="bi bi-arrow-clockwise me-1"></i>Refresh
+      </button>
+      <a href="{{ url_for('chat_page') }}" class="btn btn-sm btn-primary btn-glow">
+        <i class="bi bi-chat-dots me-1"></i>Ask ARIA
+      </a>
+    </div>
+  </div>
+
+  <!-- ── Stat Cards ────────────────────────────────────────── -->
+  <div class="row g-3 mb-4">
+    <div class="col-6 col-md-4 col-lg-2">
+      <div class="stat-card bg-primary-soft">
+        <div class="stat-icon text-primary"><i class="bi bi-mortarboard-fill"></i></div>
+        <div class="stat-value">{{ stats.programs }}</div>
+        <div class="stat-label">Programs</div>
+      </div>
+    </div>
+    <div class="col-6 col-md-4 col-lg-2">
+      <div class="stat-card bg-success-soft">
+        <div class="stat-icon text-success"><i class="bi bi-people-fill"></i></div>
+        <div class="stat-value">{{ "{:,}".format(stats.total_seats) }}</div>
+        <div class="stat-label">Total Seats</div>
+      </div>
+    </div>
+    <div class="col-6 col-md-4 col-lg-2">
+      <div class="stat-card bg-warning-soft">
+        <div class="stat-icon text-warning"><i class="bi bi-send-fill"></i></div>
+        <div class="stat-value">{{ "{:,}".format(stats.applications) }}</div>
+        <div class="stat-label">Applications</div>
+      </div>
+    </div>
+    <div class="col-6 col-md-4 col-lg-2">
+      <div class="stat-card bg-info-soft">
+        <div class="stat-icon text-info"><i class="bi bi-graph-up-arrow"></i></div>
+        <div class="stat-value">{{ stats.acceptance_rate }}</div>
+        <div class="stat-label">Accept Rate</div>
+      </div>
+    </div>
+    <div class="col-6 col-md-4 col-lg-2">
+      <div class="stat-card bg-danger-soft">
+        <div class="stat-icon text-danger"><i class="bi bi-award-fill"></i></div>
+        <div class="stat-value">{{ stats.scholarships }}+</div>
+        <div class="stat-label">Scholarships</div>
+      </div>
+    </div>
+    <div class="col-6 col-md-4 col-lg-2">
+      <div class="stat-card bg-purple-soft">
+        <div class="stat-icon text-purple"><i class="bi bi-briefcase-fill"></i></div>
+        <div class="stat-value">{{ stats.avg_package }}</div>
+        <div class="stat-label">Avg Package</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ── Main Grid ─────────────────────────────────────────── -->
+  <div class="row g-3">
+
+    <!-- Left: Admission Progress + Eligibility + Courses -->
+    <div class="col-lg-8">
+
+      <!-- Admission Progress Tracker -->
+      <div class="glass-card mb-3 p-3">
+        <h6 class="fw-700 mb-3"><i class="bi bi-list-check me-2 text-primary"></i>Admission Progress Tracker</h6>
+        <div class="row g-3">
+          {% set steps = [
+            ("Register on Portal", "bi-person-plus", "complete"),
+            ("Fill Application", "bi-pencil-square", "complete"),
+            ("Upload Documents", "bi-cloud-upload", "active"),
+            ("Pay Application Fee", "bi-credit-card", "pending"),
+            ("Counseling Round", "bi-people", "pending"),
+            ("Receive Offer Letter", "bi-envelope-check", "pending"),
+            ("Enrollment", "bi-check2-all", "pending"),
+          ] %}
+          {% for step, icon, status in steps %}
+          <div class="col-12 col-sm-6">
+            <div class="progress-step progress-step-{{ status }}">
+              <div class="ps-icon"><i class="bi {{ icon }}"></i></div>
+              <div class="ps-text">
+                <div class="fw-600 small">{{ step }}</div>
+                <div class="text-muted x-small">
+                  {% if status == 'complete' %}✅ Completed
+                  {% elif status == 'active' %}⏳ In Progress
+                  {% else %}🔘 Pending{% endif %}
+                </div>
+              </div>
+            </div>
+          </div>
+          {% endfor %}
+        </div>
+      </div>
+
+      <!-- Available Courses -->
+      <div class="glass-card mb-3 p-3">
+        <div class="d-flex align-items-center justify-content-between mb-3">
+          <h6 class="fw-700 mb-0"><i class="bi bi-book-fill me-2 text-info"></i>Available Courses</h6>
+          <input type="text" class="form-control form-control-sm" style="max-width:200px"
+                 placeholder="Search course…" id="courseSearch" />
+        </div>
+        <div class="table-responsive">
+          <table class="table table-hover small mb-0" id="coursesTable">
+            <thead class="table-head-soft">
+              <tr>
+                <th>Program</th>
+                <th>Duration</th>
+                <th>Annual Fee</th>
+                <th>Seats</th>
+                <th>Min. Marks</th>
+                <th>Exam</th>
+                <th>Action</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr><td><span class="badge bg-primary-soft text-primary me-1">B.Tech</span>CSE</td><td>4 yrs</td><td>₹1,20,000</td><td>180</td><td>75% PCM</td><td>JEE/CUET/UET</td><td><a href="{{ url_for('chat_page') }}" class="btn btn-xs btn-outline-primary">Ask ARIA</a></td></tr>
+              <tr><td><span class="badge bg-primary-soft text-primary me-1">B.Tech</span>ECE</td><td>4 yrs</td><td>₹1,20,000</td><td>120</td><td>70% PCM</td><td>JEE/UET</td><td><a href="{{ url_for('chat_page') }}" class="btn btn-xs btn-outline-primary">Ask ARIA</a></td></tr>
+              <tr><td><span class="badge bg-primary-soft text-primary me-1">B.Tech</span>Civil</td><td>4 yrs</td><td>₹1,10,000</td><td>90</td><td>65% PCM</td><td>JEE/UET</td><td><a href="{{ url_for('chat_page') }}" class="btn btn-xs btn-outline-primary">Ask ARIA</a></td></tr>
+              <tr><td><span class="badge bg-primary-soft text-primary me-1">B.Tech</span>Mech.</td><td>4 yrs</td><td>₹1,10,000</td><td>90</td><td>65% PCM</td><td>JEE/UET</td><td><a href="{{ url_for('chat_page') }}" class="btn btn-xs btn-outline-primary">Ask ARIA</a></td></tr>
+              <tr><td><span class="badge bg-info-soft text-info me-1">B.Sc.</span>Data Science</td><td>3 yrs</td><td>₹95,000</td><td>60</td><td>70% Maths</td><td>CUET/UET</td><td><a href="{{ url_for('chat_page') }}" class="btn btn-xs btn-outline-info">Ask ARIA</a></td></tr>
+              <tr><td><span class="badge bg-warning-soft text-warning me-1">BBA</span>Management</td><td>3 yrs</td><td>₹85,000</td><td>120</td><td>60% Any</td><td>CUET/UET</td><td><a href="{{ url_for('chat_page') }}" class="btn btn-xs btn-outline-warning">Ask ARIA</a></td></tr>
+              <tr><td><span class="badge bg-success-soft text-success me-1">MBA</span>Business</td><td>2 yrs</td><td>₹1,80,000</td><td>120</td><td>50% Grad.</td><td>CAT/MAT/XAT</td><td><a href="{{ url_for('chat_page') }}" class="btn btn-xs btn-outline-success">Ask ARIA</a></td></tr>
+              <tr><td><span class="badge bg-danger-soft text-danger me-1">LLB</span>Law (Int.)</td><td>5 yrs</td><td>₹90,000</td><td>60</td><td>50% Any</td><td>CLAT/CUET</td><td><a href="{{ url_for('chat_page') }}" class="btn btn-xs btn-outline-danger">Ask ARIA</a></td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+    </div>
+
+    <!-- Right sidebar -->
+    <div class="col-lg-4">
+
+      <!-- ARIA Status Card -->
+      <div class="glass-card mb-3 p-3">
+        <h6 class="fw-700 mb-3"><i class="bi bi-cpu me-2 text-primary"></i>AI Engine Status</h6>
+        <div class="d-flex align-items-center gap-3 mb-3">
+          <div class="aria-avatar"><i class="bi bi-robot"></i></div>
+          <div>
+            <div class="fw-600">ARIA — Admission AI</div>
+            <div class="small" id="ariaStatusText">Checking status…</div>
+          </div>
+        </div>
+        <div class="row g-2 small" id="ariaStatusGrid">
+          <div class="col-6">
+            <div class="status-pill" id="pillRag">
+              <i class="bi bi-circle-fill me-1"></i>RAG Engine
+            </div>
+          </div>
+          <div class="col-6">
+            <div class="status-pill" id="pillApi">
+              <i class="bi bi-circle-fill me-1"></i>watsonx API
+            </div>
+          </div>
+          <div class="col-6">
+            <div class="status-pill" id="pillVs">
+              <i class="bi bi-circle-fill me-1"></i>Vector Store
+            </div>
+          </div>
+          <div class="col-6">
+            <div class="status-pill" id="pillModel">
+              <i class="bi bi-circle-fill me-1"></i>Granite LLM
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Document Upload -->
+      <div class="glass-card mb-3 p-3">
+        <h6 class="fw-700 mb-3"><i class="bi bi-cloud-upload me-2 text-success"></i>Upload Documents</h6>
+        <div class="upload-zone" id="uploadZone">
+          <i class="bi bi-file-earmark-pdf fs-2 text-danger mb-2"></i>
+          <p class="small mb-2">Drag & drop or click to upload</p>
+          <p class="x-small text-muted">PDF, TXT, DOCX • Max 50 MB each</p>
+          <input type="file" id="fileInput" multiple accept=".pdf,.txt,.docx" hidden />
+          <button class="btn btn-sm btn-outline-success mt-2" onclick="document.getElementById('fileInput').click()">
+            <i class="bi bi-plus-circle me-1"></i>Choose Files
+          </button>
+        </div>
+        <div id="uploadProgress" class="mt-2"></div>
+        <div id="uploadedList" class="mt-2">
+          {% for f in uploaded_files %}
+          <div class="uploaded-file-item">
+            <i class="bi bi-file-earmark-text text-danger me-2"></i>
+            <span class="small fw-500">{{ f.name }}</span>
+            <span class="ms-auto badge bg-{{ 'success' if f.status=='indexed' else 'warning' }}-soft
+                          text-{{ 'success' if f.status=='indexed' else 'warning' }} small">
+              {{ f.status }}
+            </span>
+          </div>
+          {% endfor %}
+        </div>
+      </div>
+
+      <!-- Important Dates -->
+      <div class="glass-card mb-3 p-3">
+        <h6 class="fw-700 mb-3"><i class="bi bi-calendar-event me-2 text-warning"></i>Important Dates 2024-25</h6>
+        {% set dates = [
+          ("Portal Opens", "15 Mar 2024", "success"),
+          ("Last Date to Apply", "30 May 2024", "warning"),
+          ("UET Exam", "15 Jun 2024", "info"),
+          ("Results", "25 Jun 2024", "primary"),
+          ("1st Counseling", "1–5 Jul 2024", "purple"),
+          ("Classes Begin", "1 Aug 2024", "success"),
+          ("Withdrawal Deadline", "20 Aug 2024", "danger")
+        ] %}
+        {% for event, date, color in dates %}
+        <div class="date-item">
+          <div class="date-dot bg-{{ color }}"></div>
+          <div class="flex-grow-1">
+            <div class="small fw-600">{{ event }}</div>
+            <div class="x-small text-muted">{{ date }}</div>
+          </div>
+        </div>
+        {% endfor %}
+      </div>
+
+      <!-- Scholarship Opportunities -->
+      <div class="glass-card mb-3 p-3">
+        <h6 class="fw-700 mb-3"><i class="bi bi-award-fill me-2 text-warning"></i>Scholarship Opportunities</h6>
+        {% set scholarships = [
+          ("Chancellor's Award", "100% Tuition Waiver", "CGPA ≥ 9.5", "success"),
+          ("VC Merit Scholarship", "75% Tuition Waiver", "CGPA ≥ 9.0", "info"),
+          ("JEE Excellence", "₹50,000/yr", "JEE ≥ 150", "primary"),
+          ("SC/ST Award", "Full Waiver + ₹24K", "Category + 70%", "warning"),
+          ("EU-FAP (Need Based)", "Up to 80% Waiver", "Income < ₹3 LPA", "purple"),
+        ] %}
+        {% for name, benefit, crit, color in scholarships %}
+        <div class="scholarship-item border-{{ color }}">
+          <div class="small fw-700">{{ name }}</div>
+          <div class="x-small text-success fw-600">{{ benefit }}</div>
+          <div class="x-small text-muted">{{ crit }}</div>
+        </div>
+        {% endfor %}
+        <a href="{{ url_for('chat_page') }}" class="btn btn-sm btn-outline-warning w-100 mt-2">
+          <i class="bi bi-chat-dots me-1"></i>Check My Scholarship Eligibility
+        </a>
+      </div>
+
+      <!-- Recent Queries -->
+      <div class="glass-card p-3">
+        <div class="d-flex align-items-center justify-content-between mb-3">
+          <h6 class="fw-700 mb-0"><i class="bi bi-clock-history me-2 text-info"></i>Recent Queries</h6>
+          <button class="btn btn-xs btn-outline-danger" id="clearHistoryBtn" title="Clear history">
+            <i class="bi bi-trash"></i>
+          </button>
+        </div>
+        <div id="recentQueriesList">
+          {% set recent = chat_history %}
+          {% if recent %}
+            {% for msg in recent %}
+              {% if msg.role == 'user' %}
+              <div class="recent-query-item">
+                <i class="bi bi-chat-right-text text-primary me-2 small"></i>
+                <span class="small">{{ msg.content[:70] }}{% if msg.content|length > 70 %}…{% endif %}</span>
+              </div>
+              {% endif %}
+            {% endfor %}
+          {% else %}
+            <p class="text-muted small mb-0">No queries yet. <a href="{{ url_for('chat_page') }}">Start chatting!</a></p>
+          {% endif %}
+        </div>
+      </div>
+
+    </div><!-- /col-lg-4 -->
+  </div><!-- /row -->
+
+  <!-- ── Announcements ─────────────────────────────────────── -->
+  <div class="glass-card mt-3 p-3">
+    <h6 class="fw-700 mb-3"><i class="bi bi-megaphone-fill me-2 text-danger"></i>Important Announcements</h6>
+    <div class="row g-3">
+      {% set announcements = [
+        ("Applications Open for 2024-25","The admission portal for all UG/PG programs is now open. Last date: 30 May 2024.","danger","bi-bell-fill","just now"),
+        ("New B.Sc. AI & Data Science Program","Excellence University launches new B.Sc. in Artificial Intelligence & Data Science with 60 seats.","primary","bi-stars","2 days ago"),
+        ("Scholarship Portal Now Live","Apply for all EU internal scholarships at scholarships.excellence.edu. Deadline: 31 Aug 2024.","success","bi-award","3 days ago"),
+        ("UET 2024 Registration Open","Register for University Entrance Test (UET) 2024 via the admission portal. Exam date: 15 June 2024.","info","bi-pencil-square","5 days ago"),
+      ] %}
+      {% for title, desc, color, icon, time in announcements %}
+      <div class="col-md-6 col-lg-3">
+        <div class="announcement-card border-{{ color }}">
+          <div class="d-flex align-items-start gap-2 mb-2">
+            <div class="announcement-icon bg-{{ color }}-soft text-{{ color }}">
+              <i class="bi {{ icon }}"></i>
+            </div>
+            <div class="x-small text-muted ms-auto">{{ time }}</div>
+          </div>
+          <div class="fw-700 small mb-1">{{ title }}</div>
+          <div class="x-small text-muted">{{ desc }}</div>
+        </div>
+      </div>
+      {% endfor %}
+    </div>
+  </div>
+
+  <!-- ── Eligibility Quick Checker ────────────────────────── -->
+  <div class="glass-card mt-3 p-3">
+    <h6 class="fw-700 mb-3"><i class="bi bi-check2-circle me-2 text-success"></i>Quick Eligibility Checker</h6>
+    <div class="row g-3 align-items-end">
+      <div class="col-sm-6 col-md-3">
+        <label class="form-label small fw-600">Program Interested In</label>
+        <select class="form-select form-select-sm" id="eligProgram">
+          <option value="">Select program…</option>
+          <option value="B.Tech CSE">B.Tech CSE</option>
+          <option value="B.Tech ECE">B.Tech ECE</option>
+          <option value="B.Tech Civil">B.Tech Civil</option>
+          <option value="B.Sc Data Science">B.Sc Data Science</option>
+          <option value="BBA">BBA</option>
+          <option value="MBA">MBA</option>
+          <option value="LLB">LLB</option>
+        </select>
+      </div>
+      <div class="col-sm-6 col-md-2">
+        <label class="form-label small fw-600">Your Marks (%)</label>
+        <input type="number" class="form-control form-control-sm" id="eligMarks" placeholder="e.g. 78" min="0" max="100" />
+      </div>
+      <div class="col-sm-6 col-md-2">
+        <label class="form-label small fw-600">Stream</label>
+        <select class="form-select form-select-sm" id="eligStream">
+          <option value="">Select…</option>
+          <option value="PCM">Science (PCM)</option>
+          <option value="PCB">Science (PCB)</option>
+          <option value="Commerce">Commerce</option>
+          <option value="Arts">Arts</option>
+          <option value="Graduation">Graduation (PG)</option>
+        </select>
+      </div>
+      <div class="col-sm-6 col-md-2">
+        <label class="form-label small fw-600">Category</label>
+        <select class="form-select form-select-sm" id="eligCategory">
+          <option value="General">General</option>
+          <option value="OBC">OBC</option>
+          <option value="SC">SC</option>
+          <option value="ST">ST</option>
+          <option value="EWS">EWS</option>
+          <option value="PwD">PwD</option>
+        </select>
+      </div>
+      <div class="col-md-3">
+        <button class="btn btn-success btn-sm w-100" id="checkEligBtn">
+          <i class="bi bi-check2-circle me-1"></i>Check Eligibility
+        </button>
+      </div>
+    </div>
+    <div id="eligResult" class="mt-3"></div>
+  </div>
+
+</div>
+{% endblock %}
+
+{% block extra_js %}
+<script src="{{ url_for('static', filename='js/dashboard.js') }}"></script>
+{% endblock %}

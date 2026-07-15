@@ -1,0 +1,207 @@
+{% extends "base.html" %}
+{% block title %}Chat with ARIA — {{ institution.name }}{% endblock %}
+
+{% block extra_css %}
+<style>
+.chat-layout { display: flex; height: calc(100vh - 60px); overflow: hidden; }
+.chat-sidebar { width: 280px; min-width: 280px; border-right: 1px solid var(--border-color); overflow-y: auto; }
+.chat-main { flex: 1; display: flex; flex-direction: column; overflow: hidden; }
+.chat-messages-wrap { flex: 1; overflow-y: auto; padding: 1.25rem; }
+.chat-input-bar { border-top: 1px solid var(--border-color); padding: 0.75rem 1rem; background: var(--card-bg); }
+@media (max-width: 767px) {
+  .chat-sidebar { display: none; }
+  .chat-layout { height: calc(100vh - 56px); }
+}
+</style>
+{% endblock %}
+
+{% block content %}
+<div class="chat-layout">
+
+  <!-- ── Sidebar ────────────────────────────────────────────── -->
+  <aside class="chat-sidebar p-3 sidebar-bg">
+
+    <!-- ARIA Profile -->
+    <div class="text-center mb-4">
+      <div class="aria-avatar-lg mx-auto mb-2"><i class="bi bi-robot"></i></div>
+      <div class="fw-700">ARIA</div>
+      <div class="small text-muted">Admission Resource &amp; Intelligence Agent</div>
+      <div class="small mt-1" id="sidebarStatus">
+        <span class="text-muted">Checking…</span>
+      </div>
+    </div>
+
+    <!-- Language -->
+    <div class="mb-3">
+      <label class="form-label small fw-600 text-muted">LANGUAGE</label>
+      <select class="form-select form-select-sm" id="chatLangSelect">
+        <option value="en">🌐 English</option>
+        <option value="hi">🇮🇳 Hindi</option>
+      </select>
+    </div>
+
+    <!-- Quick Questions -->
+    <div class="mb-3">
+      <label class="form-label small fw-600 text-muted">QUICK QUESTIONS</label>
+      <div class="d-flex flex-column gap-1">
+        {% set quick_qs = [
+          "What programs are available?",
+          "Am I eligible for B.Tech CSE with 78%?",
+          "What is the fee for MBA?",
+          "Tell me about scholarships",
+          "What documents do I need?",
+          "When is the last date to apply?",
+          "How do I apply for hostel?",
+          "What is the UET exam?",
+          "Compare B.Tech CSE and Data Science",
+          "What are the reservation policies?",
+        ] %}
+        {% for q in quick_qs %}
+        <button class="btn btn-xs sidebar-quick-btn text-start" onclick="sendQuickQuestion('{{ q }}')">
+          <i class="bi bi-arrow-right-circle me-1 text-primary"></i>{{ q }}
+        </button>
+        {% endfor %}
+      </div>
+    </div>
+
+    <!-- Document Upload (sidebar) -->
+    <div class="mb-3">
+      <label class="form-label small fw-600 text-muted">KNOWLEDGE BASE</label>
+      <div class="upload-zone-sm" id="sidebarUploadZone">
+        <input type="file" id="sidebarFileInput" multiple accept=".pdf,.txt,.docx" hidden />
+        <button class="btn btn-xs btn-outline-success w-100"
+                onclick="document.getElementById('sidebarFileInput').click()">
+          <i class="bi bi-cloud-upload me-1"></i>Upload Document
+        </button>
+        <div class="x-small text-muted mt-1 text-center">PDF • TXT • DOCX</div>
+      </div>
+      <div id="sidebarDocList" class="mt-2">
+        {% for f in chat_history %}{% endfor %}
+        <div class="x-small text-muted text-center" id="noDocsMsg">No documents uploaded yet</div>
+      </div>
+    </div>
+
+    <!-- Clear history -->
+    <button class="btn btn-xs btn-outline-danger w-100" id="clearChatBtn">
+      <i class="bi bi-trash me-1"></i>Clear Conversation
+    </button>
+
+  </aside>
+
+  <!-- ── Main Chat Area ─────────────────────────────────────── -->
+  <div class="chat-main">
+
+    <!-- Chat header -->
+    <div class="chat-header d-flex align-items-center justify-content-between px-3 py-2">
+      <div class="d-flex align-items-center gap-2">
+        <div class="aria-avatar-sm"><i class="bi bi-robot"></i></div>
+        <div>
+          <span class="fw-700">ARIA</span>
+          <span class="text-muted small ms-2">— {{ institution.name }}</span>
+        </div>
+        <span class="badge rounded-pill bg-success-soft text-success small ms-2" id="chatStatusBadge">
+          <i class="bi bi-circle-fill me-1" style="font-size:7px"></i>Online
+        </span>
+      </div>
+      <div class="d-flex gap-2">
+        <button class="btn btn-xs btn-outline-secondary d-md-none" id="toggleSidebarBtn">
+          <i class="bi bi-layout-sidebar"></i>
+        </button>
+        <a href="{{ url_for('dashboard') }}" class="btn btn-xs btn-outline-primary">
+          <i class="bi bi-speedometer2 me-1"></i>Dashboard
+        </a>
+      </div>
+    </div>
+
+    <!-- Messages area -->
+    <div class="chat-messages-wrap" id="chatMessages">
+
+      <!-- Welcome message -->
+      <div class="message-row message-ai" id="welcomeMsg">
+        <div class="msg-avatar"><i class="bi bi-robot"></i></div>
+        <div class="msg-bubble msg-bubble-ai">
+          <p class="mb-2">👋 Hello! I'm <strong>ARIA</strong>, your AI-powered admission counselor for
+          <strong>{{ institution.name }}</strong>.</p>
+          <p class="mb-2">I can help you with:</p>
+          <div class="row g-2 mb-2">
+            {% set topics = [
+              ("bi-mortarboard","Course Eligibility"),("bi-currency-rupee","Fee Structure"),
+              ("bi-award","Scholarships"),("bi-calendar","Important Dates"),
+              ("bi-file-earmark-text","Document Checklist"),("bi-list-check","Admission Process"),
+              ("bi-bar-chart","Course Comparison"),("bi-question-circle","FAQs"),
+            ] %}
+            {% for icon, label in topics %}
+            <div class="col-6 col-sm-3">
+              <div class="topic-chip"><i class="bi {{ icon }} me-1"></i>{{ label }}</div>
+            </div>
+            {% endfor %}
+          </div>
+          <p class="mb-0 small text-muted">Type your question below or select from the quick questions panel.</p>
+          <div class="msg-time">Just now</div>
+        </div>
+      </div>
+
+      <!-- Existing history -->
+      {% for msg in chat_history %}
+      {% if msg.role == 'user' %}
+      <div class="message-row message-user">
+        <div class="msg-bubble msg-bubble-user">
+          <div>{{ msg.content }}</div>
+          <div class="msg-time text-end">{{ msg.time }}</div>
+        </div>
+        <div class="msg-avatar user-avatar"><i class="bi bi-person-fill"></i></div>
+      </div>
+      {% else %}
+      <div class="message-row message-ai">
+        <div class="msg-avatar"><i class="bi bi-robot"></i></div>
+        <div class="msg-bubble msg-bubble-ai">
+          <div class="msg-content">{{ msg.content }}</div>
+          {% if msg.sources %}
+          <div class="sources-block">
+            <div class="x-small text-muted fw-600 mb-1"><i class="bi bi-paperclip me-1"></i>Sources:</div>
+            {% for src in msg.sources %}
+            <span class="source-chip">📄 {{ src.file }}{% if src.page %} (p.{{ src.page }}){% endif %}</span>
+            {% endfor %}
+          </div>
+          {% endif %}
+          <div class="msg-time">{{ msg.time }}</div>
+        </div>
+      </div>
+      {% endif %}
+      {% endfor %}
+
+    </div>
+
+    <!-- Typing indicator -->
+    <div id="typingIndicator" class="typing-indicator d-none px-4 pb-1">
+      <div class="msg-avatar small-avatar"><i class="bi bi-robot"></i></div>
+      <div class="typing-dots"><span></span><span></span><span></span></div>
+      <span class="small text-muted ms-2">ARIA is thinking…</span>
+    </div>
+
+    <!-- Input bar -->
+    <div class="chat-input-bar">
+      <div class="input-group">
+        <textarea class="form-control chat-textarea" id="chatInput"
+                  placeholder="Ask about admissions, fees, eligibility, scholarships…"
+                  rows="1" style="resize:none;overflow:hidden"></textarea>
+        <button class="btn btn-primary send-btn" id="sendBtn" title="Send message">
+          <i class="bi bi-send-fill"></i>
+        </button>
+      </div>
+      <div class="d-flex justify-content-between align-items-center mt-1 px-1">
+        <div class="x-small text-muted">
+          <i class="bi bi-shield-check me-1 text-success"></i>
+          Powered by <strong>IBM Granite</strong> via watsonx.ai · RAG-grounded answers
+        </div>
+        <div class="x-small text-muted">Press <kbd>Enter</kbd> to send · <kbd>Shift+Enter</kbd> for new line</div>
+      </div>
+    </div>
+
+  </div><!-- /chat-main -->
+</div>
+{% endblock %}
+
+{% block extra_js %}
+<script src="{{ url_for('static', filename='js/chat.js') }}"></script>
+{% endblock %}
